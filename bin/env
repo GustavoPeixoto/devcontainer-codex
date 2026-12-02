@@ -44,6 +44,9 @@ ensure_root_env() {
         printf '\n'
         printf '# Workspace path mounted inside the containers.\n'
         printf 'export WORKSPACE_DIR="/${PROJECT_NAME}"\n'
+        printf '\n'
+        printf '# User inside the dev service.\n'
+        printf 'export DEV_USERNAME="dev"\n'
     } > "$env_file"
 
     printf 'created %s\n' ".env"

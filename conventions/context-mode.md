@@ -16,7 +16,7 @@ Shell comum continua apropriado para comandos curtos, mutações de estado, vali
 
 ## Relação com o upstream
 
-Esta convenção é baseada nas regras de roteamento do context-mode para Codex em <https://github.com/mksglu/context-mode/blob/main/configs/codex/AGENTS.md>, mas não é uma cópia literal do upstream. Ao atualizar o context-mode, compare com esse arquivo e incorpore apenas regras compatíveis com este repositório.
+A imagem `dev` fixa o context-mode em `2.2.4`. Ao atualizar o pacote, compare o guia de instalação e as instruções das ferramentas da versão escolhida e incorpore as regras compatíveis com o repositório. [Guia de instalação para Codex](https://github.com/mksglu/context-mode/blob/v2.2.4/docs/install/codex.md) · [Instruções das ferramentas](https://github.com/mksglu/context-mode/tree/v2.2.4/src/prompt/tools)
 
 ## Retomada de contexto
 
@@ -28,9 +28,9 @@ Depois de `/clear` ou `/compact`, trate a base de conhecimento do context-mode c
 
 ## Coleta e análise
 
-Use `ctx_batch_execute` quando precisar rodar múltiplos comandos de investigação relacionados. Dê labels descritivos aos comandos e inclua as queries necessárias no mesmo round trip quando possível.
+Use `ctx_batch` para agrupar comandos de investigação relacionados. Inclua as consultas no mesmo chamado para receber os trechos relevantes.
 
-Use `ctx_execute` ou `ctx_execute_file` quando a tarefa for processar dados ou arquivos e o conteúdo bruto não precisar entrar na conversa. O código deve imprimir somente a resposta necessária.
+Use `ctx_execute` para processar dados e passe `file` quando a entrada for um arquivo local. Imprima somente o resultado necessário.
 
 Use busca textual comum, como `rg`, quando a saída esperada for pequena e diretamente observável. Se a saída crescer ou exigir sumarização, redirecione para context-mode.
 
@@ -51,12 +51,12 @@ Quando o usuário pedir:
 
 ## Configuração operacional
 
-A configuração operacional do context-mode para Codex neste projeto vive no ambiente `dev`:
+A configuração operacional do context-mode para Codex neste projeto vive no ambiente `dev`.
 
-- `docker/dev/.codex/config.toml` declara hooks e servidor MCP;
-- `docker/dev/.codex/hooks.json` declara os hooks do Codex;
-- `docker/dev/bin/setup-codex-context-mode` mescla a configuração em `~/.codex`;
-- `.devcontainer/dev/devcontainer.json` executa o setup no `postCreateCommand`;
-- `README.md` documenta o review manual dos hooks quando um volume novo é criado.
+- A imagem instala a versão fixada do pacote. [Dockerfile](../docker/dev/Dockerfile)
+- O `postCreateCommand` ajusta as permissões dos volumes. O `postAttachCommand` espera até 180 segundos pelo Codex da extensão do VS Code e executa o setup oficial a cada conexão. [devcontainer.json](../.devcontainer/dev/devcontainer.json)
+- O script chama `context-mode setup --yes --agents codex` assim que o Codex está disponível. O setup oficial cuida do MCP, dos hooks, das skills e da confiança dos próprios hooks. O volume `codex` do Compose mantém a configuração em `$HOME/.codex` entre recriações do container. [Script de setup](../docker/dev/bin/setup-codex-context-mode) · [Compose](../docker-compose.yml)
+- O volume `context-mode` do Compose preserva a base de conhecimento em `$HOME/.context-mode` entre recriações do container. [Compose](../docker-compose.yml)
+- Abra uma nova sessão do Codex após o setup para carregar a configuração atual. Rode `context-mode doctor --agents codex` para verificar a instalação. [Validação e solução de problemas](../README.pt-BR.md#verificando-a-instalação)
 
 Não duplique essa configuração em `AGENTS.md`. Use `AGENTS.md` como índice operacional e esta convenção como fonte durável para as regras de uso.

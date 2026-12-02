@@ -94,7 +94,7 @@ The bootstrap script creates files that do not exist and leaves existing `.env` 
 | `php` | `php` | [apps/php](apps/php) | Human PHP app development with PHP 8.5 and editor tooling. |
 | `csharp` | `csharp` | [apps/csharp](apps/csharp) | Human .NET app development with .NET 10 SDK and C# editor tooling. |
 
-All Dev Containers use the `dev` user and the Docker-outside-of-Docker feature so the workspace can interact with the host Docker daemon when needed.
+All Dev Containers use the Docker-outside-of-Docker feature to interact with the host Docker daemon. The bootstrap sets `DEV_USERNAME=dev` in a new root `.env`. Add this setting to older files if it is missing. Compose uses it for the `dev` image user and the Codex and GitHub CLI mount paths.
 
 The `dev` container is the main environment for AI-assisted development because it mounts the whole repository and includes general tooling such as Git, `jq`, `ripgrep`, Python, Node, OpenSpec, Codex integration, and `context-mode`.
 
@@ -139,26 +139,44 @@ See [conventions/workflow.md](conventions/workflow.md) for the repository workfl
 
 ## Codex And Context-Mode
 
-The `dev` container configures `context-mode` for Codex during `postCreateCommand`.
+When VS Code attaches to the `dev` container, `postAttachCommand` waits up to 180 seconds for the `openai.chatgpt` extension's Codex executable. The setup script then runs `context-mode setup --yes --agents codex`, which configures the MCP server and registers and trusts its own hooks. Compose stores the Codex configuration and hook trust in the project's `codex` volume mounted at `$HOME/.codex`. [setup-codex-context-mode](docker/dev/bin/setup-codex-context-mode)
 
-The script [setup-codex-context-mode](docker/dev/bin/setup-codex-context-mode):
+The project's `context-mode` volume mounts at `$HOME/.context-mode` and preserves the index across container rebuilds.
 
-- merges [config.toml](docker/dev/.codex/config.toml) into `~/.codex/config.toml`;
-- installs hooks from [hooks.json](docker/dev/.codex/hooks.json) into `~/.codex/hooks.json`.
+If setup times out, check that the Codex extension is installed in the devcontainer and reconnect or rerun setup from the `dev` terminal.
 
-The `dev` Dev Container mounts `~/.codex` on the Docker volume `codex`, so Codex configuration and trust state survive container rebuilds.
+```sh
+setup-codex-context-mode --wait-for-codex 180
+```
 
-The first time a new `codex` volume is created, Codex still requires a manual hook review before running those hooks.
+### Verifying The Installation
 
-To review the hooks from inside the `dev` container:
+Start a new Codex session after setup. In the `dev` terminal, check the installed version and run the diagnostic.
+
+```sh
+context-mode --version
+context-mode doctor --agents codex
+codex mcp list
+```
+
+Expect version `2.2.4`. Confirm that the diagnostic passes the server, SQLite, MCP configuration and hook checks, and that `codex mcp list` shows `context-mode` as enabled.
+
+Within a conversation with Codex, request diagnostics or statistics by typing:
+
+```text
+ctx doctor
+ctx stats
+```
+
+Codex uses the context-mode MCP tools to answer those requests. If the hooks appear inactive, open the Codex Hooks screen from the `dev` terminal.
 
 ```sh
 codex -C "$PWD" --no-alt-screen
 ```
 
-Open the Hooks screen, review the hooks loaded from `~/.codex/hooks.json`, and trust them. After review, they should appear with `Active = 1`.
+## GitHub CLI
 
-Repeat this only when the `codex` volume is recreated or when [hooks.json](docker/dev/.codex/hooks.json) changes.
+Run `gh auth login` in the `dev` container to sign in. Compose mounts the project's `github-cli` volume at `$HOME/.config/gh` so the configuration and sign-in survive container rebuilds. Use `gh auth status` to verify sign-in.
 
 ## Next Steps
 

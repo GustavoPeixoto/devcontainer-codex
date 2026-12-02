@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-extensions_dir="${CODEX_VSCODE_EXTENSIONS_DIR:-/home/dev/.vscode-server/extensions}"
+extensions_dir="${CODEX_VSCODE_EXTENSIONS_DIR:-$HOME/.vscode-server/extensions}"
 
 if [[ ! -d "$extensions_dir" ]]; then
     printf 'codex: VS Code extensions directory not found: %s\n' "$extensions_dir" >&2

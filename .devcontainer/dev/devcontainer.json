@@ -19,13 +19,13 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        // eslint comes from the base image
         "-dbaeumer.vscode-eslint",
         "42crunch.vscode-openapi",
         "desmondhiew.singular-plural",
         "eamodio.gitlens",
         "EditorConfig.EditorConfig",
         "george-alisson.html-preview-vscode",
+        "GitHub.vscode-github-actions",
         "Gruntfuggly.todo-tree",
         "inferrinizzard.prettier-sql-vscode",
         "mechatroner.rainbow-csv",
@@ -92,9 +92,7 @@
       }
     }
   },
-  "remoteUser": "dev",
-  "mounts": [
-    "source=codex,target=/home/dev/.codex,type=volume"
-  ],
-  "postCreateCommand": "sudo chown -R dev:dev /home/dev/.codex && setup-codex-context-mode"
+  "postCreateCommand": "sudo chown -R -- \"$(id -u):$(id -g)\" \"$HOME/.codex\" \"$HOME/.context-mode\" \"$GH_CONFIG_DIR\"",
+  "waitFor": "postCreateCommand",
+  "postAttachCommand": "setup-codex-context-mode --wait-for-codex 180"
 }

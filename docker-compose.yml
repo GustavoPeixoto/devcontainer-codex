@@ -8,6 +8,7 @@ services:
       context: .
       args:
         WORKSPACE_DIR: ${WORKSPACE_DIR}
+        USERNAME: ${DEV_USERNAME}
     env_file:
       - ./docker/dev/.env
     volumes:
@@ -16,6 +17,15 @@ services:
         target: ${WORKSPACE_DIR}
         consistency: consistent
       - /var/run/docker.sock:/var/run/docker.sock
+      - type: volume
+        source: codex
+        target: /home/${DEV_USERNAME}/.codex
+      - type: volume
+        source: context-mode
+        target: /home/${DEV_USERNAME}/.context-mode
+      - type: volume
+        source: github-cli
+        target: /home/${DEV_USERNAME}/.config/gh
     working_dir: ${WORKSPACE_DIR}
     # Codex usa bubblewrap para sandbox; o seccomp padrao do Docker bloqueia unshare/namespaces no devcontainer.
     security_opt:
@@ -71,3 +81,8 @@ services:
         target: ${WORKSPACE_DIR}
         consistency: cached
     working_dir: ${WORKSPACE_DIR}
+
+volumes:
+  codex: {}
+  context-mode: {}
+  github-cli: {}
