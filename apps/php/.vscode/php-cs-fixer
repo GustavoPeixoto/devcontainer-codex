@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+
+# Switch to the project root so PHP-CS-Fixer can find composer.json when launched by the VS Code extension.
+cd "${WORKSPACE_DIR:?WORKSPACE_DIR is not set}" || exit 1
+
+# The extension treats informational stderr as an error when no files change.
+fixer_stderr=$(mktemp) || exit 1
+trap 'rm -- "$fixer_stderr"' EXIT
+
+fixer_status=0
+./vendor/bin/php-cs-fixer "$@" 2>"$fixer_stderr" || fixer_status=$?
+if [ "$fixer_status" -ne 0 ]; then
+    cat "$fixer_stderr" >&2
+fi
+exit "$fixer_status"

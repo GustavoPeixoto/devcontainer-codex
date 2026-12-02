@@ -8,3 +8,8 @@ tmp/*
 !tmp/*/
 tmp/*/**
 !tmp/**/.gitkeep
+
+logs/*
+!logs/*/
+logs/*/**
+!logs/**/.gitkeep

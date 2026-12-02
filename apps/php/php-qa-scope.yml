@@ -1,0 +1,14 @@
+include:
+  - src
+  - tests
+exclude: []
+tools:
+  phpcs:
+    include: []
+    exclude: []
+  phpstan:
+    include: []
+    exclude: []
+  php-cs-fixer:
+    include: []
+    exclude: []

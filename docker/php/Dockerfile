@@ -1,6 +1,6 @@
 FROM ghcr.io/php/pie:1.4.10-bin AS pie
 
-FROM php:8.5.10-alpine AS base
+FROM php:8.5.13-alpine AS base
 
 RUN docker-php-ext-install -j"$(nproc)" pdo_mysql
 
@@ -16,6 +16,7 @@ ARG USER_GID=1000
 
 ARG WORKSPACE_DIR
 RUN : "${WORKSPACE_DIR:?WORKSPACE_DIR build arg is required}"
+ENV WORKSPACE_DIR=${WORKSPACE_DIR}
 
 RUN apk add --no-cache bash git unzip
 

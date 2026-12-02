@@ -43,20 +43,27 @@
           "*.ini-development": "ini",
           "*.ini-production": "ini"
         },
-        "php.version": "8.2.12",
+        "php.version": "8.5",
         "php.validate.enable": false,
         "php.problems.scope": "none",
         "php.problems.exclude": {
           "**": true
         },
-        "php-cs-fixer.executablePath": "/www/bin/php-cs-fixer-vscode",
-        "php-cs-fixer.config": "/www/.php-cs-fixer.dist.php",
-        "php-cs-fixer.tmpDir": "/www/.tmp/cs-fixer",
+        "php-cs-fixer.executablePath": "${containerEnv:WORKSPACE_DIR}/.vscode/php-cs-fixer",
+        "php-cs-fixer.config": "${containerEnv:WORKSPACE_DIR}/php-cs-fixer.dist.php",
+        "php-cs-fixer.tmpDir": "${containerEnv:WORKSPACE_DIR}/tmp/cs-fixer",
         "php-cs-fixer.onsave": true,
         "phpsab.excludeGlobs": [
           "**/vendor/**"
         ],
         "phpsab.snifferMode": "onType",
+        "remote.autoForwardPorts": false,
+        "remote.portsAttributes": {
+          "9003": {
+            "label": "Xdebug",
+            "onAutoForward": "silent"
+          }
+        },
         "workbench.colorCustomizations": {
           "titleBar.activeBackground": "#34345F",
           "titleBar.activeForeground": "#F3F2FF",
@@ -66,13 +73,6 @@
           "sideBar.background": "#161722",
           "activityBar.background": "#202044",
           "activityBar.activeBorder": "#777BB4"
-        },
-        "remote.autoForwardPorts": false,
-        "remote.portsAttributes": {
-          "9003": {
-            "label": "Xdebug",
-            "onAutoForward": "silent"
-          }
         }
       }
     }
