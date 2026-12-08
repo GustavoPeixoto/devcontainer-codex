@@ -35,6 +35,7 @@
           "editor.formatOnSave": true
         },
         "editor.find.loop": false,
+        "git.enabled": false,
         "workbench.colorCustomizations": {
           "titleBar.activeBackground": "#542442",
           "titleBar.activeForeground": "#FFF0FA",

@@ -43,6 +43,7 @@
           "*.ini-development": "ini",
           "*.ini-production": "ini"
         },
+        "git.enabled": false,
         "php.version": "8.5",
         "php.validate.enable": false,
         "php.problems.scope": "none",

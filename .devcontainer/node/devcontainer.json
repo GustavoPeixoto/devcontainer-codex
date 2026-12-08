@@ -58,6 +58,7 @@
             "mode": "auto"
           }
         ],
+        "git.enabled": false,
         "js/ts.tsdk.path": "node_modules/typescript/lib",
         "prettier.configPath": "prettier.config.json",
         "workbench.colorCustomizations": {
