@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace Health
 {
     class Program

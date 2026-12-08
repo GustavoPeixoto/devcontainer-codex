@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS development
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24 AS development
 
 ARG USERNAME=dev
 ARG USER_UID=1000
@@ -26,19 +26,19 @@ USER ${USERNAME}
 
 CMD ["sleep", "infinity"]
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24 AS build
 
 ARG WORKSPACE_DIR=/src
 
 WORKDIR ${WORKSPACE_DIR}
 
-COPY apps/csharp/*.csproj ./
+COPY apps/csharp/global.json apps/csharp/*.csproj ./
 RUN dotnet restore
 
 COPY apps/csharp/ ./
 RUN dotnet publish --configuration Release --no-restore --output /app/publish
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine AS production
+FROM mcr.microsoft.com/dotnet/runtime:10.0.16-alpine3.24 AS production
 
 ARG WORKSPACE_DIR=/app
 

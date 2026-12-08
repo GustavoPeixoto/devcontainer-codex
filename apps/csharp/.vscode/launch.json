@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Health",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build Health",
+      "program": "${workspaceFolder}/bin/Debug/net10.0/Health.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

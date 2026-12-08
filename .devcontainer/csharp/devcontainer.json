@@ -6,9 +6,6 @@
   "service": "csharp",
   "workspaceFolder": "/${localWorkspaceFolderBasename}",
   "overrideCommand": true,
-  "features": {
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
-  },
   "shutdownAction": "none",
   "customizations": {
     "vscode": {
@@ -22,7 +19,6 @@
         "mechatroner.rainbow-csv",
         "ms-dotnettools.csdevkit",
         "ms-dotnettools.csharp",
-        "ms-dotnettools.vscodeintellicode-csharp",
         "redhat.vscode-yaml",
         "tamasfe.even-better-toml",
         "wmaurer.change-case"
@@ -32,6 +28,7 @@
           "editor.defaultFormatter": "vscode.json-language-features"
         },
         "[csharp]": {
+          "editor.defaultFormatter": "ms-dotnettools.csharp",
           "editor.formatOnSave": true
         },
         "editor.find.loop": false,
