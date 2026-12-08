@@ -90,7 +90,7 @@ O script de bootstrap cria arquivos que ainda não existem e preserva arquivos `
 | Container | Serviço | Workspace | Use para |
 | --- | --- | --- | --- |
 | `dev` | `dev` | Repositório inteiro | Desenvolvimento transversal, Codex, OpenSpec, trabalho em Docker/Compose, convenções e mudanças no repositório inteiro. |
-| `node` | `node` | [apps/node](apps/node) | Desenvolvimento humano de app Node.js com Node 24, Corepack e tooling de editor. |
+| `node` | `node` | [apps/node](apps/node) | Desenvolvimento humano de app Node.js com Node 26, Corepack e tooling de editor. |
 | `php` | `php` | [apps/php](apps/php) | Desenvolvimento humano de app PHP com PHP 8.5 e tooling de editor. |
 | `csharp` | `csharp` | [apps/csharp](apps/csharp) | Desenvolvimento humano de app .NET com .NET 10 SDK e tooling de C#. |
 

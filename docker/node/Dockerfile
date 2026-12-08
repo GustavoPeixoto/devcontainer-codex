@@ -1,4 +1,4 @@
-FROM node:24.19.0-alpine AS development
+FROM node:26.14.0-alpine AS development
 
 ARG USERNAME=dev
 ARG USER_UID=1000
@@ -19,7 +19,8 @@ RUN apk add --no-cache bash shadow \
     # da permissões as pastas criadas
     && chown -R ${USERNAME}:${USERNAME} ${WORKSPACE_DIR} /home/${USERNAME}
 
-RUN corepack enable
+RUN npm install --global corepack@0.36.0 \
+    && corepack enable
 
 WORKDIR ${WORKSPACE_DIR}
 
@@ -27,7 +28,7 @@ USER ${USERNAME}
 
 CMD ["sleep", "infinity"]
 
-FROM node:24.19.0-alpine AS build
+FROM node:26.14.0-alpine AS build
 
 ARG WORKSPACE_DIR=/app
 
@@ -35,7 +36,8 @@ ENV COREPACK_HOME=/home/node/.cache/node/corepack
 
 WORKDIR ${WORKSPACE_DIR}
 
-RUN corepack enable \
+RUN npm install --global corepack@0.36.0 \
+    && corepack enable \
     && mkdir -p ${COREPACK_HOME} \
     && chown -R node:node /home/node/.cache ${WORKSPACE_DIR}
 
@@ -51,7 +53,7 @@ COPY --chown=node:node apps/node/src ./src
 RUN yarn build \
     && yarn workspaces focus --production
 
-FROM node:24.19.0-alpine AS production
+FROM node:26.14.0-alpine AS production
 
 ARG WORKSPACE_DIR=/app
 

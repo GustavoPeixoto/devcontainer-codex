@@ -90,7 +90,7 @@ The bootstrap script creates files that do not exist and leaves existing `.env` 
 | Container | Service | Workspace | Use it for |
 | --- | --- | --- | --- |
 | `dev` | `dev` | Whole repository | Cross-cutting development, Codex, OpenSpec, Docker/Compose work, conventions, and repository-wide changes. |
-| `node` | `node` | [apps/node](apps/node) | Human Node.js app development with Node 24, Corepack, and editor tooling. |
+| `node` | `node` | [apps/node](apps/node) | Human Node.js app development with Node 26, Corepack, and editor tooling. |
 | `php` | `php` | [apps/php](apps/php) | Human PHP app development with PHP 8.5 and editor tooling. |
 | `csharp` | `csharp` | [apps/csharp](apps/csharp) | Human .NET app development with .NET 10 SDK and C# editor tooling. |
 
