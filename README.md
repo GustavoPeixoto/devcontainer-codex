@@ -180,7 +180,6 @@ Run `gh auth login` in the `dev` container to sign in. Compose mounts the projec
 
 ## Next Steps
 
-- TODO: Complete the `node`, `php`, and `csharp` human workspaces with linting, formatting, debugging, and runtime-specific VS Code extensions.
 - TODO: Define the branch strategy for AI-assisted work, including model-oriented branches such as `codex` and `claude`.
 - TODO: Add a messaging broker, evaluating RabbitMQ, SQS, or Kafka.
 - TODO: Add more apps and runtimes, such as React, Python, and Go.

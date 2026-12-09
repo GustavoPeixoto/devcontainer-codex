@@ -180,7 +180,6 @@ Execute `gh auth login` no container `dev` para entrar na sua conta. O Compose m
 
 ## Próximos Passos
 
-- TODO: Completar os workspaces humanos `node`, `php` e `csharp` com linting, formatting, debugging e extensões específicas do VS Code.
 - TODO: Definir a estratégia de branches para trabalho assistido por IA, incluindo branches por modelo como `codex` e `claude`.
 - TODO: Adicionar um broker de mensageria, avaliando RabbitMQ, SQS ou Kafka.
 - TODO: Adicionar mais apps e runtimes, como React, Python e Go.
