@@ -82,6 +82,24 @@ services:
         consistency: cached
     working_dir: ${WORKSPACE_DIR}
 
+  python:
+    image: ${PROJECT_NAME}-python:latest
+    build:
+      dockerfile: ./docker/python/Dockerfile
+      context: .
+      target: development
+      args:
+        WORKSPACE_DIR: ${WORKSPACE_DIR}
+    env_file:
+      - path: ./docker/python/.env
+        required: false
+    volumes:
+      - type: bind
+        source: ${HOST_WORKSPACE_DIR:-.}/apps/python
+        target: ${WORKSPACE_DIR}
+        consistency: cached
+    working_dir: ${WORKSPACE_DIR}
+
 volumes:
   codex: {}
   context-mode: {}

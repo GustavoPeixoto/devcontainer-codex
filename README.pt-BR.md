@@ -4,7 +4,7 @@ Idioma: [English](README.md) | Português (Brasil)
 
 `devcontainer-codex` é um boilerplate de monorepo para desenvolvimento com Docker, VS Code Dev Containers, OpenSpec, Codex e fluxos de trabalho assistidos por IA com contexto preservado.
 
-O repositório é intencionalmente pequeno, mas não é apenas um template vazio de container. Ele fornece um ambiente raiz para trabalho transversal, ambientes específicos de runtime para pessoas trabalhando em apps, convenções duráveis para agentes e colaboradores, e apps de exemplo em Node, PHP e C# que mostram a estrutura esperada.
+O repositório é intencionalmente pequeno, mas não é apenas um template vazio de container. Ele fornece um ambiente raiz para trabalho transversal, ambientes específicos de runtime para pessoas trabalhando em apps, convenções duráveis para agentes e colaboradores, e apps de exemplo em Node, PHP, C# e Python que mostram a estrutura esperada.
 
 ## Para Que Este Repositório Serve
 
@@ -30,7 +30,7 @@ Depois, abra o repositório no VS Code e escolha uma das entradas de Dev Contain
 
 Comece pelo container `dev` quando estiver configurando o repositório, fazendo mudanças transversais, usando Codex, trabalhando com OpenSpec ou editando arquivos compartilhados de Docker, Compose e convenções.
 
-Use os containers `node`, `php` ou `csharp` quando quiser um workspace humano focado em um app/runtime, incluindo extensões específicas do VS Code, linting, formatting e debugging.
+Use os containers `node`, `php`, `csharp` ou `python` quando quiser um workspace humano focado em um app/runtime, incluindo extensões específicas do VS Code, linting, formatting e debugging.
 
 ## Adaptando Este Boilerplate
 
@@ -72,16 +72,18 @@ make env-dev
 make env-node
 make env-php
 make env-csharp
+make env-python
 ```
 
-`make env` invoca [bin/env](bin/env) para `dev`, `node`, `php` e `csharp`.
+`make env` invoca [bin/env](bin/env) para `dev`, `node`, `php`, `csharp` e `python`.
 
 Cada target específico invoca o mesmo script para um serviço:
 
 - `make env-dev` cria o `.env` da raiz e `docker/dev/.env` quando ausentes;
 - `make env-node` cria o `.env` da raiz e `docker/node/.env` quando ausentes;
 - `make env-php` cria o `.env` da raiz e `docker/php/.env` quando ausentes;
-- `make env-csharp` cria o `.env` da raiz e `docker/csharp/.env` quando ausentes.
+- `make env-csharp` cria o `.env` da raiz e `docker/csharp/.env` quando ausentes;
+- `make env-python` cria o `.env` da raiz e `docker/python/.env` quando ausentes.
 
 O script de bootstrap cria arquivos que ainda não existem e preserva arquivos `.env` existentes.
 
@@ -93,8 +95,9 @@ O script de bootstrap cria arquivos que ainda não existem e preserva arquivos `
 | `node` | `node` | [apps/node](apps/node) | Desenvolvimento humano de app Node.js com Node 26, Corepack e tooling de editor. |
 | `php` | `php` | [apps/php](apps/php) | Desenvolvimento humano de app PHP com PHP 8.5 e tooling de editor. |
 | `csharp` | `csharp` | [apps/csharp](apps/csharp) | Desenvolvimento humano de app .NET com .NET 10 SDK e tooling de C#. |
+| `python` | `python` | [apps/python](apps/python) | Desenvolvimento humano de app Python com Python 3.14, Ruff e depurador Python. |
 
-Todos os Dev Containers usam a feature Docker-outside-of-Docker para interagir com o Docker daemon do host. O bootstrap define `DEV_USERNAME=dev` ao criar o `.env` da raiz. Se o arquivo já existia e a variável estiver ausente, adicione-a. O Compose usa esse valor para o usuário da imagem `dev` e para os caminhos de montagem do Codex e do GitHub CLI.
+O container `dev` usa a feature Docker-outside-of-Docker para interagir com o Docker daemon do host. O bootstrap define `DEV_USERNAME=dev` ao criar o `.env` da raiz. Se o arquivo já existia e a variável estiver ausente, adicione-a. O Compose usa esse valor para o usuário da imagem `dev` e para os caminhos de montagem do Codex e do GitHub CLI.
 
 O container `dev` é o ambiente principal para desenvolvimento assistido por IA porque monta o repositório inteiro e inclui ferramentas gerais como Git, `jq`, `ripgrep`, Python, Node, integração com Codex, OpenSpec e `context-mode`.
 
@@ -102,7 +105,8 @@ Os containers de runtime são workspaces focados para humanos. Eles montam inten
 
 - `node` monta `apps/node`;
 - `php` monta `apps/php`;
-- `csharp` monta `apps/csharp`.
+- `csharp` monta `apps/csharp`;
+- `python` monta `apps/python`.
 
 ## Apps
 
@@ -111,6 +115,9 @@ Os apps atuais são exemplos mínimos de health check:
 - [apps/node/src/health.ts](apps/node/src/health.ts) imprime `I'm healthy!`.
 - [apps/php/src/health.php](apps/php/src/health.php) imprime `I'm healthy!`.
 - [apps/csharp/src/Health.cs](apps/csharp/src/Health.cs) imprime `I'm healthy!`.
+- [apps/python/src/health.py](apps/python/src/health.py) imprime `I'm healthy!`.
+
+Na raiz do repositório, execute o exemplo Python com `python3 apps/python/src/health.py`. No terminal do Dev Container Python, use `python src/health.py`. Rode `ruff check .` para checar o código e `ruff format --check .` para verificar a formatação. No VS Code, selecione **Debug Health** para depurar o script.
 
 Ao adicionar um novo serviço ou app, mantenha a mesma estrutura:
 
@@ -182,7 +189,7 @@ Execute `gh auth login` no container `dev` para entrar na sua conta. O Compose m
 
 - TODO: Definir a estratégia de branches para trabalho assistido por IA, incluindo branches por modelo como `codex` e `claude`.
 - TODO: Adicionar um broker de mensageria, avaliando RabbitMQ, SQS ou Kafka.
-- TODO: Adicionar mais apps e runtimes, como React, Python e Go.
+- TODO: Adicionar mais apps e runtimes, como React e Go.
 - TODO: Configurar uma integração MCP para banco de dados.
 - TODO: Configurar uma integração MCP para Chrome DevTools.
 - TODO: Adicionar health checks para cada serviço em [docker-compose.yml](docker-compose.yml).

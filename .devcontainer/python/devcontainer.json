@@ -1,0 +1,56 @@
+{
+  "name": "${localWorkspaceFolderBasename}-python",
+  "dockerComposeFile": [
+    "../../docker-compose.yml"
+  ],
+  "service": "python",
+  "runServices": [
+    "python"
+  ],
+  "workspaceFolder": "/${localWorkspaceFolderBasename}",
+  "overrideCommand": true,
+  "shutdownAction": "none",
+  "remoteUser": "dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "42crunch.vscode-openapi",
+        "charliermarsh.ruff",
+        "desmondhiew.singular-plural",
+        "EditorConfig.EditorConfig",
+        "george-alisson.html-preview-vscode",
+        "inferrinizzard.prettier-sql-vscode",
+        "ms-python.python",
+        "ms-python.debugpy",
+        "mechatroner.rainbow-csv",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "wmaurer.change-case"
+      ],
+      "settings": {
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true
+        },
+        "git.enabled": false,
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "remote.autoForwardPorts": false,
+        "ruff.path": [
+          "/usr/local/bin/ruff"
+        ],
+        "workbench.colorCustomizations": {
+          "titleBar.activeBackground": "#1D3449",
+          "titleBar.activeForeground": "#FFFFFF",
+          "titleBar.inactiveBackground": "#182B3D",
+          "titleBar.inactiveForeground": "#A9C5DC",
+          "editor.background": "#101214",
+          "modernActivityBarItem.activeForeground": "#1D3449",
+          "activityBar.inactiveForeground": "#FFD43B",
+          "activityBar.background": "#1D3449",
+          "activityBar.activeBackground": "#FFD43B",
+          "activityBar.activeBorder": "#FFD43B"
+        }
+      }
+    }
+  }
+}
