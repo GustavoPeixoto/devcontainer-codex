@@ -1,8 +1,8 @@
-SERVICES := dev node php csharp python go
+SERVICES := dev node php csharp python go rust
 
 .DEFAULT_GOAL := help
 
-.PHONY: help env env-dev env-node env-php env-csharp env-python env-go
+.PHONY: help env env-dev env-node env-php env-csharp env-python env-go env-rust
 
 help:
 	@printf '%s\n' 'Available targets:'
@@ -14,6 +14,7 @@ help:
 	@printf '  %-16s %s\n' 'make env-csharp' 'Create root .env and docker/csharp/.env files.'
 	@printf '  %-16s %s\n' 'make env-python' 'Create root .env and docker/python/.env files.'
 	@printf '  %-16s %s\n' 'make env-go' 'Create root .env and docker/go/.env files.'
+	@printf '  %-16s %s\n' 'make env-rust' 'Create root .env and docker/rust/.env files.'
 
 env:
 	@./bin/env $(SERVICES)
@@ -35,3 +36,6 @@ env-python:
 
 env-go:
 	@./bin/env go
+
+env-rust:
+	@./bin/env rust

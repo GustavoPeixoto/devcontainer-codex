@@ -1,0 +1,61 @@
+{
+  "name": "${localWorkspaceFolderBasename}-rust",
+  "dockerComposeFile": [
+    "../../docker-compose.yml"
+  ],
+  "service": "rust",
+  "runServices": [
+    "rust"
+  ],
+  "workspaceFolder": "/${localWorkspaceFolderBasename}",
+  "overrideCommand": true,
+  "shutdownAction": "none",
+  "remoteUser": "dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "42crunch.vscode-openapi",
+        "desmondhiew.singular-plural",
+        "EditorConfig.EditorConfig",
+        "george-alisson.html-preview-vscode",
+        "golang.go",
+        "inferrinizzard.prettier-sql-vscode",
+        "mechatroner.rainbow-csv",
+        "redhat.vscode-yaml",
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "vadimcn.vscode-lldb",
+        "wmaurer.change-case"
+      ],
+      "settings": {
+        "[rust]": {
+          "editor.defaultFormatter": "rust-lang.rust-analyzer",
+          "editor.formatOnSave": true
+        },
+        "[json]": {
+          "editor.defaultFormatter": "vscode.json-language-features"
+        },
+        "editor.find.loop": false,
+        "git.enabled": false,
+        "rust-analyzer.check.command": "clippy",
+        "remote.autoForwardPorts": false,
+        "workbench.colorCustomizations": {
+          "titleBar.activeBackground": "#221915",
+          "titleBar.activeForeground": "#FFF1E5",
+          "titleBar.inactiveBackground": "#3A241A",
+          "titleBar.inactiveForeground": "#DCC3B4",
+          "editor.background": "#101214",
+          "sideBar.background": "#221915",
+          "activityBar.background": "#4B291C",
+          "activityBar.foreground": "#FFF1E5",
+          "activityBar.inactiveForeground": "#F1D3C2",
+          "activityBar.activeBackground": "#221915",
+          "activityBar.activeBorder": "#F29A68",
+          "modernActivityBar.background": "#4B291C",
+          "modernActivityBarItem.activeBackground": "#713D27",
+          "modernActivityBarItem.activeForeground": "#FFF1E5"
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ Language: English | [Português (Brasil)](README.pt-BR.md)
 
 `devcontainer-codex` is a monorepo boilerplate for development with Docker, VS Code Dev Containers, OpenSpec, Codex, and context-aware AI-assisted workflows.
 
-The repository is intentionally small, but it is not just a blank container template. It provides a root development environment for cross-cutting work, runtime-specific environments for humans working on apps, durable conventions for agents and collaborators, and sample Node, PHP, C#, Python, and Go apps that show the expected layout.
+The repository is intentionally small, but it is not just a blank container template. It provides a root development environment for cross-cutting work, runtime-specific environments for humans working on apps, durable conventions for agents and collaborators, and sample Node, PHP, C#, Python, Go, and Rust apps that show the expected layout.
 
 ## What This Repository Is For
 
@@ -74,9 +74,10 @@ make env-php
 make env-csharp
 make env-python
 make env-go
+make env-rust
 ```
 
-`make env` invokes [bin/env](bin/env) for `dev`, `node`, `php`, `csharp`, `python`, and `go`.
+`make env` invokes [bin/env](bin/env) for `dev`, `node`, `php`, `csharp`, `python`, `go`, and `rust`.
 
 Each service-specific target invokes the same script for one service:
 
@@ -86,6 +87,7 @@ Each service-specific target invokes the same script for one service:
 - `make env-csharp` creates the root `.env` and `docker/csharp/.env` files when missing.
 - `make env-python` creates the root `.env` and `docker/python/.env` files when missing.
 - `make env-go` creates the root `.env` and `docker/go/.env` files when missing.
+- `make env-rust` creates the root `.env` and `docker/rust/.env` files when missing.
 
 The bootstrap script creates files that do not exist and leaves existing `.env` files untouched.
 
@@ -99,6 +101,7 @@ The bootstrap script creates files that do not exist and leaves existing `.env` 
 | `csharp` | `csharp` | [apps/csharp](apps/csharp) | Human .NET app development with .NET 10 SDK and C# editor tooling. |
 | `python` | `python` | [apps/python](apps/python) | Human Python app development with Python 3.14, Ruff, and the Python debugger. |
 | `go` | `go` | [apps/go](apps/go) | Go CLI development with Go 1.27, `gopls`, Staticcheck, and Delve. |
+| `rust` | `rust` | [apps/rust](apps/rust) | Rust CLI development with Cargo, rust-analyzer, rustfmt, Clippy, and CodeLLDB. |
 
 The `dev` container uses the Docker-outside-of-Docker feature to interact with the host Docker daemon. The bootstrap sets `DEV_USERNAME=dev` in a new root `.env`. Add this setting to older files if it is missing. Compose uses it for the `dev` image user and the Codex and GitHub CLI mount paths.
 
@@ -121,11 +124,15 @@ The current apps are minimal health-check examples:
 - [apps/csharp/src/Health.cs](apps/csharp/src/Health.cs) prints `I'm healthy!`.
 - [apps/python/src/health.py](apps/python/src/health.py) prints `I'm healthy!`.
 - [apps/go/main.go](apps/go/main.go) prints `i'm healthy!`.
+- [apps/rust/src/main.rs](apps/rust/src/main.rs) prints `i'm healthy!`.
 
 Run the Python example from the repository root with `python3 apps/python/src/health.py`. In the Python Dev Container terminal, run it with `python src/health.py`. Use `ruff check .` to lint and `ruff format --check .` to check formatting. In VS Code, select **Debug Health** to debug the script.
 
 From the repository root, run the Go CLI with `go -C apps/go run .` or `docker compose run --rm --build -T go go run .`.
 In the Go Dev Container terminal, use `go run .`. Run `staticcheck ./...` to lint, `go fmt ./...` to format, and `gofmt -l .` to list files that need formatting. The Go extension formats on save, and **Debug Health** starts the CLI under Delve.
+
+From the repository root, run the Rust CLI with `cargo run --quiet --locked --manifest-path apps/rust/Cargo.toml` or `docker compose run --rm --build -T rust cargo run --quiet --locked`.
+In the Rust Dev Container terminal, use `cargo run --locked`. Run `cargo fmt` to format, `cargo fmt --check` to check formatting, and `cargo clippy --locked --all-targets -- -D warnings` to lint. VS Code formats and runs Clippy on save. Select **Debug Health** to start the CLI under CodeLLDB.
 
 When adding a new service or app, keep the same shape:
 

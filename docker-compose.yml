@@ -123,6 +123,29 @@ services:
     security_opt:
       - seccomp=unconfined
 
+  rust:
+    image: ${PROJECT_NAME}-rust:latest
+    build:
+      dockerfile: ./docker/rust/Dockerfile
+      context: .
+      target: development
+      args:
+        WORKSPACE_DIR: ${WORKSPACE_DIR}
+    env_file:
+      - path: ./docker/rust/.env
+        required: false
+    volumes:
+      - type: bind
+        source: ${HOST_WORKSPACE_DIR:-.}/apps/rust
+        target: ${WORKSPACE_DIR}
+        consistency: cached
+    working_dir: ${WORKSPACE_DIR}
+    # Permite ao CodeLLDB depurar a CLI dentro do container de desenvolvimento.
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+
 volumes:
   codex: {}
   context-mode: {}

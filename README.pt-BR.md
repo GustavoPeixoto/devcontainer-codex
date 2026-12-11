@@ -4,7 +4,7 @@ Idioma: [English](README.md) | Português (Brasil)
 
 `devcontainer-codex` é um boilerplate de monorepo para desenvolvimento com Docker, VS Code Dev Containers, OpenSpec, Codex e fluxos de trabalho assistidos por IA com contexto preservado.
 
-O repositório é intencionalmente pequeno, mas não é apenas um template vazio de container. Ele fornece um ambiente raiz para trabalho transversal, ambientes específicos de runtime para pessoas trabalhando em apps, convenções duráveis para agentes e colaboradores, e apps de exemplo em Node, PHP, C#, Python e Go que mostram a estrutura esperada.
+O repositório é intencionalmente pequeno, mas não é apenas um template vazio de container. Ele fornece um ambiente raiz para trabalho transversal, ambientes específicos de runtime para pessoas trabalhando em apps, convenções duráveis para agentes e colaboradores, e apps de exemplo em Node, PHP, C#, Python, Go e Rust que mostram a estrutura esperada.
 
 ## Para Que Este Repositório Serve
 
@@ -74,9 +74,10 @@ make env-php
 make env-csharp
 make env-python
 make env-go
+make env-rust
 ```
 
-`make env` invoca [bin/env](bin/env) para `dev`, `node`, `php`, `csharp`, `python` e `go`.
+`make env` invoca [bin/env](bin/env) para `dev`, `node`, `php`, `csharp`, `python`, `go` e `rust`.
 
 Cada target específico invoca o mesmo script para um serviço:
 
@@ -86,6 +87,7 @@ Cada target específico invoca o mesmo script para um serviço:
 - `make env-csharp` cria o `.env` da raiz e `docker/csharp/.env` quando ausentes.
 - `make env-python` cria o `.env` da raiz e `docker/python/.env` quando ausentes.
 - `make env-go` cria o `.env` da raiz e `docker/go/.env` quando ausentes.
+- `make env-rust` cria o `.env` da raiz e `docker/rust/.env` quando ausentes.
 
 O script de bootstrap cria arquivos que ainda não existem e preserva arquivos `.env` existentes.
 
@@ -99,6 +101,7 @@ O script de bootstrap cria arquivos que ainda não existem e preserva arquivos `
 | `csharp` | `csharp` | [apps/csharp](apps/csharp) | Desenvolvimento humano de app .NET com .NET 10 SDK e tooling de C#. |
 | `python` | `python` | [apps/python](apps/python) | Desenvolvimento humano de app Python com Python 3.14, Ruff e depurador Python. |
 | `go` | `go` | [apps/go](apps/go) | Desenvolvimento de CLI com Go 1.27, `gopls`, Staticcheck e Delve. |
+| `rust` | `rust` | [apps/rust](apps/rust) | Desenvolvimento de CLI Rust com Cargo, rust-analyzer, rustfmt, Clippy e CodeLLDB. |
 
 O container `dev` usa a feature Docker-outside-of-Docker para interagir com o Docker daemon do host. O bootstrap define `DEV_USERNAME=dev` ao criar o `.env` da raiz. Se o arquivo já existia e a variável estiver ausente, adicione-a. O Compose usa esse valor para o usuário da imagem `dev` e para os caminhos de montagem do Codex e do GitHub CLI.
 
@@ -121,11 +124,15 @@ Os apps atuais são exemplos mínimos de health check:
 - [apps/csharp/src/Health.cs](apps/csharp/src/Health.cs) imprime `I'm healthy!`.
 - [apps/python/src/health.py](apps/python/src/health.py) imprime `I'm healthy!`.
 - [apps/go/main.go](apps/go/main.go) imprime `i'm healthy!`.
+- [apps/rust/src/main.rs](apps/rust/src/main.rs) imprime `i'm healthy!`.
 
 Na raiz do repositório, execute o exemplo Python com `python3 apps/python/src/health.py`. No terminal do Dev Container Python, use `python src/health.py`. Rode `ruff check .` para checar o código e `ruff format --check .` para verificar a formatação. No VS Code, selecione **Debug Health** para depurar o script.
 
 Na raiz do repositório, execute a CLI Go com `go -C apps/go run .` ou `docker compose run --rm --build -T go go run .`.
 No terminal do Dev Container Go, use `go run .`. Rode `staticcheck ./...` para analisar o código, `go fmt ./...` para formatar e `gofmt -l .` para listar arquivos que precisam de formatação. A extensão Go formata ao salvar, e a configuração **Debug Health** inicia a CLI com Delve.
+
+Na raiz do repositório, execute a CLI Rust com `cargo run --quiet --locked --manifest-path apps/rust/Cargo.toml` ou `docker compose run --rm --build -T rust cargo run --quiet --locked`.
+No terminal do Dev Container Rust, use `cargo run --locked`. Rode `cargo fmt` para formatar, `cargo fmt --check` para verificar a formatação e `cargo clippy --locked --all-targets -- -D warnings` para analisar o código. O VS Code formata e roda o Clippy ao salvar. Selecione **Debug Health** para iniciar a CLI com CodeLLDB.
 
 Ao adicionar um novo serviço ou app, mantenha a mesma estrutura:
 
