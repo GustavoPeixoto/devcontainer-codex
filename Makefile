@@ -1,8 +1,8 @@
-SERVICES := dev node php csharp python
+SERVICES := dev node php csharp python go
 
 .DEFAULT_GOAL := help
 
-.PHONY: help env env-dev env-node env-php env-csharp env-python
+.PHONY: help env env-dev env-node env-php env-csharp env-python env-go
 
 help:
 	@printf '%s\n' 'Available targets:'
@@ -13,6 +13,7 @@ help:
 	@printf '  %-16s %s\n' 'make env-php' 'Create root .env and docker/php/.env files.'
 	@printf '  %-16s %s\n' 'make env-csharp' 'Create root .env and docker/csharp/.env files.'
 	@printf '  %-16s %s\n' 'make env-python' 'Create root .env and docker/python/.env files.'
+	@printf '  %-16s %s\n' 'make env-go' 'Create root .env and docker/go/.env files.'
 
 env:
 	@./bin/env $(SERVICES)
@@ -31,3 +32,6 @@ env-csharp:
 
 env-python:
 	@./bin/env python
+
+env-go:
+	@./bin/env go

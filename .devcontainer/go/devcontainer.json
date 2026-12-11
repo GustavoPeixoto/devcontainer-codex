@@ -1,0 +1,60 @@
+{
+  "name": "${localWorkspaceFolderBasename}-go",
+  "dockerComposeFile": [
+    "../../docker-compose.yml"
+  ],
+  "service": "go",
+  "runServices": [
+    "go"
+  ],
+  "workspaceFolder": "/${localWorkspaceFolderBasename}",
+  "overrideCommand": true,
+  "shutdownAction": "none",
+  "remoteUser": "dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "42crunch.vscode-openapi",
+        "desmondhiew.singular-plural",
+        "EditorConfig.EditorConfig",
+        "george-alisson.html-preview-vscode",
+        "golang.go",
+        "inferrinizzard.prettier-sql-vscode",
+        "mechatroner.rainbow-csv",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "wmaurer.change-case"
+      ],
+      "settings": {
+        "[go]": {
+          "editor.defaultFormatter": "golang.go",
+          "editor.formatOnSave": true
+        },
+        "[json]": {
+          "editor.defaultFormatter": "vscode.json-language-features"
+        },
+        "editor.find.loop": false,
+        "git.enabled": false,
+        "go.formatTool": "gofmt",
+        "go.lintOnSave": "off",
+        "gopls": {
+          "ui.diagnostic.staticcheck": true
+        },
+        "remote.autoForwardPorts": false,
+        "workbench.colorCustomizations": {
+          "titleBar.activeBackground": "#253443",
+          "titleBar.activeForeground": "#FFFFFF",
+          "titleBar.inactiveBackground": "#253443",
+          "titleBar.inactiveForeground": "#C6C8CA",
+          "editor.background": "#101214",
+          "sideBar.background": "#202224",
+          "activityBar.inactiveForeground": "#FFFFFF",
+          "activityBar.activeBackground": "#253443",
+          "modernActivityBarItem.activeForeground": "#FFFFFF",
+          "activityBar.background": "#007D9C",
+          "activityBar.activeBorder": "#5DC9E2"
+        }
+      }
+    }
+  }
+}

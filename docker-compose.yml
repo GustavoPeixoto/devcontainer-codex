@@ -100,6 +100,29 @@ services:
         consistency: cached
     working_dir: ${WORKSPACE_DIR}
 
+  go:
+    image: ${PROJECT_NAME}-go:latest
+    build:
+      dockerfile: ./docker/go/Dockerfile
+      context: .
+      target: development
+      args:
+        WORKSPACE_DIR: ${WORKSPACE_DIR}
+    env_file:
+      - path: ./docker/go/.env
+        required: false
+    volumes:
+      - type: bind
+        source: ${HOST_WORKSPACE_DIR:-.}/apps/go
+        target: ${WORKSPACE_DIR}
+        consistency: cached
+    working_dir: ${WORKSPACE_DIR}
+    # Permite ao Delve depurar a CLI dentro do container de desenvolvimento.
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+
 volumes:
   codex: {}
   context-mode: {}
