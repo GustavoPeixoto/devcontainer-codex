@@ -58,6 +58,7 @@
         "git.enabled": false,
         "js/ts.tsdk.path": "node_modules/typescript/lib",
         "prettier.configPath": "prettier.config.json",
+        "remote.autoForwardPorts": false,
         "workbench.colorCustomizations": {
           "titleBar.activeBackground": "#163D2D",
           "titleBar.activeForeground": "#F0FFF6",

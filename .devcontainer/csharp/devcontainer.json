@@ -33,6 +33,7 @@
         },
         "editor.find.loop": false,
         "git.enabled": false,
+        "remote.autoForwardPorts": false,
         "workbench.colorCustomizations": {
           "titleBar.activeBackground": "#542442",
           "titleBar.activeForeground": "#FFF0FA",
